@@ -65,6 +65,27 @@ dt{flex:0 0 110px;color:var(--muted);font-size:.85rem}
 dd{margin:0;font-weight:500;overflow-wrap:anywhere;min-width:0}
 .ghost{background:transparent;color:var(--accent-hi);border:1px solid var(--line)}
 </style>
+
+<style>
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:10px}
+.pk-group{display:grid;grid-template-columns:78px 1fr;gap:8px 12px;align-items:center;margin-bottom:10px}
+.pk-title{font-family:var(--display);font-weight:600;font-size:.85rem;line-height:1.25;color:var(--accent-hi)}
+.pk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0}
+.pk{position:relative;display:block;min-width:0}
+.pk input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pk span{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:#140d09;cursor:pointer;transition:border-color .15s,background .15s}
+.pk b{font-family:var(--display);font-size:1rem;font-weight:700}
+.pk small{font-size:.66rem;color:var(--muted);font-weight:400;line-height:1.25}
+.pk:hover span{border-color:#5a3a25}
+.pk input:checked+span{border-color:var(--accent-hi);background:rgba(226,98,15,.16);box-shadow:0 0 0 1px var(--accent-hi) inset}
+.pk input:checked+span b{color:var(--accent-hi)}
+.pk input:focus-visible+span{box-shadow:0 0 0 3px rgba(244,122,34,.4)}
+@media (max-width:440px){
+  .pk-group{grid-template-columns:1fr;gap:6px}
+  .pk b{font-size:.92rem}
+}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -80,6 +101,11 @@ dd{margin:0;font-weight:500;overflow-wrap:anywhere;min-width:0}
 
   <section class="card">
     <form id="form" novalidate>
+      <div class="field">
+        <label for="nik">NIK</label>
+        <input id="nik" name="nik" type="text" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="16 digit sesuai KTP" required>
+        <div class="err" id="err-nik" aria-live="polite"></div>
+      </div>
       <div class="field">
         <label for="nama">Nama lengkap</label>
         <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso" required>
@@ -107,6 +133,12 @@ dd{margin:0;font-weight:500;overflow-wrap:anywhere;min-width:0}
           <div class="err" id="err-kamar" aria-live="polite"></div>
         </div>
       </div>
+      <fieldset id="paket-set">
+        <legend>Pilih paket</legend>
+        <div id="paket-list"></div>
+        <input type="hidden" id="paket" name="paket" value="">
+        <div class="err" id="err-paket" aria-live="polite"></div>
+      </fieldset>
       <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="err" id="err-kirim" role="alert" style="margin-bottom:10px"></div>
       <button type="submit" id="kirim">Kirim pendaftaran</button>
@@ -127,14 +159,41 @@ dd{margin:0;font-weight:500;overflow-wrap:anywhere;min-width:0}
   // Isi dengan URL Web App dari Apps Script (berakhiran /exec). Kosong = mode contoh, data tidak dikirim.
   var WEBAPP_URL='https://script.google.com/macros/s/AKfycbx0sXBaTML0SMBEzgfOsmMg-H1Ofc1GfUM-8Fx3JniWqWANB4bl9r293GEmqLBrXsKu/exec';
   var form=document.getElementById('form'), done=document.getElementById('done');
+  var PAKET=[
+    {jenis:'Bulanan',item:[[75000,2],[100000,3],[125000,4]]},
+    {jenis:'Mingguan',item:[[25000,2],[35000,3],[45000,4]]},
+    {jenis:'Harian',item:[[8000,2],[12000,3],[15000,4]]}
+  ];
+  function rp(n){return n.toLocaleString('id-ID')}
+  var list=document.getElementById('paket-list'), paketInput=document.getElementById('paket');
+  PAKET.forEach(function(g){
+    var wrap=document.createElement('div'); wrap.className='pk-group';
+    var t=document.createElement('div'); t.className='pk-title'; t.textContent='Paket '+g.jenis; wrap.appendChild(t);
+    var row=document.createElement('div'); row.className='pk-row';
+    g.item.forEach(function(it){
+      var lb=document.createElement('label'); lb.className='pk';
+      var r=document.createElement('input'); r.type='radio'; r.name='pk';
+      r.dataset.jenis=g.jenis; r.dataset.harga=it[0]; r.dataset.device=it[1];
+      var box=document.createElement('span'), b=document.createElement('b'), s=document.createElement('small');
+      b.textContent=rp(it[0]); s.textContent='Maks. '+it[1]+' device';
+      box.appendChild(b); box.appendChild(s); lb.appendChild(r); lb.appendChild(box); row.appendChild(lb);
+      r.addEventListener('change',function(){
+        paketInput.value='Paket '+g.jenis+' - Rp '+rp(it[0])+' (maks. '+it[1]+' device)';
+        check('paket');
+      });
+    });
+    wrap.appendChild(row); list.appendChild(wrap);
+  });
   var rules={
+    nik:function(v){return /^\d{16}$/.test(v.replace(/[\s.\-]/g,''))?'':'NIK harus 16 digit angka sesuai KTP.'},
+    paket:function(v){return v?'':'Pilih salah satu paket.'},
     nama:function(v){return v.trim().length>=3?'':'Isi nama lengkap, minimal 3 huruf.'},
     email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())?'':'Isi email yang valid, misalnya nama@email.com.'},
     hp:function(v){var d=v.replace(/[\s\-+]/g,'');return /^(08|628)\d{8,12}$/.test(d)?'':'Isi nomor HP Indonesia, misalnya 08123456789.'},
     gedung:function(v){return v.trim()?'':'Isi nama gedung.'},
     kamar:function(v){return v.trim()?'':'Isi nomor kamar.'}
   };
-  var labels={nama:'Nama lengkap',email:'Email',hp:'No. HP',gedung:'Gedung',kamar:'Kamar'};
+  var labels={nik:'NIK',nama:'Nama lengkap',email:'Email',hp:'No. HP',gedung:'Gedung',kamar:'Kamar',paket:'Paket'};
   function check(k){
     var el=document.getElementById(k), msg=rules[k](el.value);
     document.getElementById('err-'+k).textContent=msg;
@@ -159,12 +218,19 @@ dd{margin:0;font-weight:500;overflow-wrap:anywhere;min-width:0}
     e.preventDefault();
     var firstBad=null;
     Object.keys(rules).forEach(function(k){if(!check(k)&&!firstBad)firstBad=k});
-    if(firstBad){document.getElementById(firstBad).focus();return}
+    if(firstBad){
+      if(firstBad==='paket')document.querySelector('.pk input').focus();
+      else document.getElementById(firstBad).focus();
+      return;
+    }
     var errKirim=document.getElementById('err-kirim'), btn=document.getElementById('kirim');
     errKirim.textContent='';
     if(!WEBAPP_URL){tampilkanRingkasan();return} // mode contoh: URL belum diisi
     var body=new URLSearchParams();
     Object.keys(labels).forEach(function(k){body.append(k,document.getElementById(k).value.trim())});
+    var pilih=document.querySelector('.pk input:checked');
+    body.set('nik',document.getElementById('nik').value.replace(/[\s.\-]/g,''));
+    body.append('jenis',pilih.dataset.jenis); body.append('harga',pilih.dataset.harga); body.append('device',pilih.dataset.device);
     body.append('website',document.getElementById('website').value);
     btn.disabled=true; btn.textContent='Mengirim...';
     fetch(WEBAPP_URL,{method:'POST',mode:'no-cors',body:body})
@@ -173,7 +239,7 @@ dd{margin:0;font-weight:500;overflow-wrap:anywhere;min-width:0}
       .then(function(){btn.disabled=false; btn.textContent='Kirim pendaftaran'});
   });
   document.getElementById('again').addEventListener('click',function(){
-    form.reset(); form.style.display=''; done.classList.remove('show');
+    form.reset(); paketInput.value=''; document.getElementById('err-paket').textContent=''; form.style.display=''; done.classList.remove('show');
     Object.keys(rules).forEach(function(k){document.getElementById(k).setAttribute('aria-invalid','false')});
     document.getElementById('nama').focus();
   });
