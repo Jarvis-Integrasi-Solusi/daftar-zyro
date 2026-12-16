@@ -4,99 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Form pendaftaran Zyro.Net</title>
-<meta name="claude:search" content="Formulir pendaftaran layanan internet Zyro.Net dengan lima isian: nama lengkap, email, nomor HP, gedung dan kamar. Tampilan gelap dengan aksen oranye tua. Mirip halaman daftar layanan ISP untuk penghuni gedung atau kos.">
+<meta name="claude:search" content="Formulir pendaftaran layanan internet Zyro.Net: NIK, nama lengkap, email, nomor HP, gedung, kamar, dan pilihan paket bulanan, mingguan atau harian. Tampilan terang dengan warna biru tua dan kuning seperti brosur Zyro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Tata letak: satu kartu form di tengah, panel merek tipis di atasnya */
+/* Tata letak: header merek, banner speed, kartu form, panel paket kuning seperti brosur, footer kontak */
 :root{
-  --bg:#120c08; --surface:#1c130d; --line:#3a2619; --text:#f6ece4; --muted:#b39b8a;
-  --accent:#e2620f; --accent-hi:#f47a22; --danger:#ff8a6b; --ok:#7fd49a;
-  --display:'Sora',system-ui,sans-serif; --body:'Plus Jakarta Sans',system-ui,sans-serif;
-  color-scheme:dark;
+  --bg:#f5f7fc; --grid:#e6ebf5; --card:#ffffff; --navy:#0b2a6b; --blue:#0a4fc0; --yellow:#f2b705;
+  --field:#f8faff; --line:#d5ddef; --text:#0b2a6b; --muted:#5d6b8c; --danger:#c42f1b; --ok:#17783f;
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.5;min-height:100vh;
-  background-image:radial-gradient(ellipse 70% 40% at 50% -5%,rgba(226,98,15,.28),transparent 70%)}
-h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+body{background-color:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;min-height:100vh;display:flex;flex-direction:column;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2{margin:0;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
 <style>
-.wrap{max-width:520px;margin:0 auto;padding:40px 16px 56px}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
-.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent-hi),var(--accent));display:grid;place-items:center;font-family:var(--display);font-weight:700;color:#1a0d04}
-.name{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:.01em}
-.name span{color:var(--accent-hi)}
-.lead h1{font-size:1.9rem;line-height:1.2}
-.lead p{color:var(--muted);margin:10px 0 0;max-width:46ch}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:28px 16px 40px;flex:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.wm{font-weight:800;font-size:1.7rem;letter-spacing:-.02em;color:var(--blue);display:inline-flex;align-items:center}
+.wm i{display:inline-block;width:.78em;height:.78em;border:.2em solid var(--blue);border-radius:50%;margin-left:.04em;border-top-color:transparent;transform:rotate(25deg)}
+.tag{text-align:right;font-size:.74rem;font-weight:700;line-height:1.3;color:var(--blue);max-width:150px}
+.hero{margin-top:26px}
+.hero h1{font-size:1.75rem;line-height:1.25;font-weight:800}
+.hero h1 b{color:var(--blue);font-weight:800}
+.hero h1 mark{background:var(--yellow);color:var(--navy);padding:0 .3em;border-radius:6px;white-space:nowrap}
+.hero p{color:var(--muted);margin:12px 0 0;max-width:46ch;font-size:.95rem}
+.speed{margin-top:18px;display:flex;align-items:stretch;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 8px 24px -16px rgba(10,79,192,.5)}
+.speed .l{background:var(--yellow);padding:10px 14px;display:flex;flex-direction:column;justify-content:center;font-size:.7rem;font-weight:600;line-height:1.1}
+.speed .l b{font-size:1.15rem;font-style:italic;font-weight:800}
+.speed .m{flex:1;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.speed .m strong{font-size:1.9rem;font-weight:800;color:var(--blue);line-height:1}
+.speed .m strong small{font-size:.95rem;font-weight:700}
+.speed .r{margin-left:auto;font-size:.72rem;font-weight:600;line-height:1.25;border-left:1px solid var(--line);padding-left:12px}
+.speed .r b{display:block;font-size:.9rem;font-weight:800;color:var(--blue)}
 </style>
 
 <style>
-.card{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 20px 50px -30px rgba(226,98,15,.45)}
-.field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;min-width:0}
+.card{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 40px -26px rgba(11,42,107,.55)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;min-width:0}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:440px){.row{grid-template-columns:1fr}}
-label{font-size:.85rem;font-weight:600;color:var(--text)}
-input{width:100%;font:inherit;color:var(--text);background:#140d09;border:1px solid var(--line);border-radius:11px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
-input::placeholder{color:#6f5a4b}
-input:hover{border-color:#5a3a25}
-input:focus-visible{outline:none;border-color:var(--accent-hi);box-shadow:0 0 0 3px rgba(244,122,34,.28)}
+label,legend{font-size:.85rem;font-weight:700;color:var(--navy)}
+input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;font-weight:500;color:var(--navy);background:var(--field);border:1px solid var(--line);border-radius:11px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:#93a0bf;font-weight:400}
+input:hover{border-color:#aebbdc}
+input:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,79,192,.2);background:#fff}
 input[aria-invalid="true"]{border-color:var(--danger)}
-.err{min-height:1.1em;font-size:.8rem;color:var(--danger)}
-button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:11px;padding:13px 18px;width:100%;color:#1a0d04;background:linear-gradient(180deg,var(--accent-hi),var(--accent));transition:filter .15s,transform .1s}
-button:hover{filter:brightness(1.08)}
+.err{min-height:1.1em;font-size:.8rem;color:var(--danger);font-weight:500}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:14px 18px;width:100%;color:#fff;background:var(--blue);transition:background .15s,transform .1s}
+button:hover{background:#0942a3}
 button:active{transform:translateY(1px)}
-button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+button:disabled{opacity:.7;cursor:wait}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .note{margin:14px 0 0;text-align:center;font-size:.78rem;color:var(--muted)}
+</style>
+
+<style>
+fieldset{border:0;margin:4px 0 14px;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.panel{background:var(--yellow);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:16px}
+.pk-group{display:grid;grid-template-columns:84px 1fr;gap:10px;align-items:center}
+.pk-title{font-weight:800;font-size:.95rem;line-height:1.15;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:4px}
+.pk-title svg{flex:none}
+.pk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0}
+.pk{position:relative;display:block;min-width:0}
+.pk input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.pk span{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;padding:16px 4px 9px;background:#fff;border:2px solid transparent;border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.pk em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:.6rem;font-weight:700;color:#fff;background:var(--navy);border:2px solid var(--yellow);border-radius:999px;padding:1px 8px}
+.pk b{font-size:1.02rem;font-weight:800;color:var(--navy)}
+.pk small{font-size:.58rem;color:var(--muted);font-weight:500;line-height:1.2}
+.pk:hover span{border-color:#9fb6e6}
+.pk input:checked+span{border-color:var(--blue);background:#eaf1ff}
+.pk input:checked+span em{background:var(--blue)}
+.pk input:checked+span::after{content:"\2713";position:absolute;right:-7px;bottom:-7px;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:.7rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--yellow)}
+.pk input:focus-visible+span{box-shadow:0 0 0 3px rgba(10,79,192,.45)}
+@media (max-width:480px){
+  .pk-group{grid-template-columns:1fr;gap:12px}
+  .pk-title svg{display:none}
+  .pk-title{font-size:.9rem}
+  .pk small{font-size:.55rem}
+}
 </style>
 
 <style>
 .done{display:none}
 .done.show{display:block}
-.done h2{font-size:1.4rem;color:var(--ok)}
+.done h2{font-size:1.4rem;color:var(--ok);font-weight:800}
 .done p{color:var(--muted)}
 dl{margin:18px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 dl div{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line)}
 dl div:last-child{border-bottom:0}
-dt{flex:0 0 110px;color:var(--muted);font-size:.85rem}
-dd{margin:0;font-weight:500;overflow-wrap:anywhere;min-width:0}
-.ghost{background:transparent;color:var(--accent-hi);border:1px solid var(--line)}
-</style>
-
-<style>
-fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
-legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:10px}
-.pk-group{display:grid;grid-template-columns:78px 1fr;gap:8px 12px;align-items:center;margin-bottom:10px}
-.pk-title{font-family:var(--display);font-weight:600;font-size:.85rem;line-height:1.25;color:var(--accent-hi)}
-.pk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-width:0}
-.pk{position:relative;display:block;min-width:0}
-.pk input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-.pk span{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:12px;background:#140d09;cursor:pointer;transition:border-color .15s,background .15s}
-.pk b{font-family:var(--display);font-size:1rem;font-weight:700}
-.pk small{font-size:.66rem;color:var(--muted);font-weight:400;line-height:1.25}
-.pk:hover span{border-color:#5a3a25}
-.pk input:checked+span{border-color:var(--accent-hi);background:rgba(226,98,15,.16);box-shadow:0 0 0 1px var(--accent-hi) inset}
-.pk input:checked+span b{color:var(--accent-hi)}
-.pk input:focus-visible+span{box-shadow:0 0 0 3px rgba(244,122,34,.4)}
-@media (max-width:440px){
-  .pk-group{grid-template-columns:1fr;gap:6px}
-  .pk b{font-size:.92rem}
-}
+dt{flex:0 0 100px;color:var(--muted);font-size:.85rem}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.ghost:hover{background:#eaf1ff}
+footer{background:var(--navy);color:#fff;padding:16px;text-align:center;font-size:.85rem}
+footer div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;max-width:560px;margin:0 auto}
+footer b{font-weight:800;color:var(--yellow)}
+footer a{text-decoration:none}
+footer a:hover b{text-decoration:underline}
+footer a:focus-visible{outline:2px solid var(--yellow);outline-offset:3px;border-radius:4px}
 </style>
 </head>
 <body>
 <main class="wrap">
-  <div class="brand">
-    <div class="mark" aria-hidden="true">Z</div>
-    <div class="name">Zyro<span>.Net</span></div>
+  <div class="top">
+    <div class="wm" aria-label="Zyro">Zyr<i aria-hidden="true"></i></div>
+    <div class="tag">#Bahagiakan harimu dengan internet cepat</div>
   </div>
 
-  <header class="lead">
-    <h1>Daftar layanan internet</h1>
-    <p>Isi data di bawah. Tim kami menghubungi Anda untuk jadwal pemasangan di kamar Anda.</p>
+  <header class="hero">
+    <h1>Daftar internet cepat dengan satu jaringan by <mark>Zyro.net</mark></h1>
+    <p>Isi data di bawah dan pilih paket Anda. Tim kami menghubungi Anda untuk jadwal pemasangan di kamar.</p>
+    <div class="speed" aria-label="Kecepatan hingga 50 Mbps, harga mulai Rp 8.000">
+      <div class="l">Speed Jaringan<b>Up To</b></div>
+      <div class="m"><strong>50<small> Mbps</small></strong>
+        <div class="r">Harga mulai dari<b>Rp 8.000</b></div></div>
+    </div>
   </header>
 
   <section class="card">
@@ -135,9 +165,9 @@ legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:10px}
       </div>
       <fieldset id="paket-set">
         <legend>Pilih paket</legend>
-        <div id="paket-list"></div>
+        <div class="panel" id="paket-list"></div>
         <input type="hidden" id="paket" name="paket" value="">
-        <div class="err" id="err-paket" aria-live="polite"></div>
+        <div class="err" id="err-paket" aria-live="polite" style="margin-top:6px"></div>
       </fieldset>
       <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="err" id="err-kirim" role="alert" style="margin-bottom:10px"></div>
@@ -154,6 +184,10 @@ legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:10px}
   </section>
 </main>
 
+<footer>
+  <div><span>Hubungi kami melalui:</span><a href="https://wa.me/6281911600009" target="_blank" rel="noopener"><b>WhatsApp 081911600009</b></a></div>
+</footer>
+
 <script>
 (function(){
   // Isi dengan URL Web App dari Apps Script (berakhiran /exec). Kosong = mode contoh, data tidak dikirim.
@@ -166,17 +200,21 @@ legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:10px}
   ];
   function rp(n){return n.toLocaleString('id-ID')}
   var list=document.getElementById('paket-list'), paketInput=document.getElementById('paket');
+  var chevron='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
   PAKET.forEach(function(g){
     var wrap=document.createElement('div'); wrap.className='pk-group';
-    var t=document.createElement('div'); t.className='pk-title'; t.textContent='Paket '+g.jenis; wrap.appendChild(t);
+    var t=document.createElement('div'); t.className='pk-title';
+    var tt=document.createElement('span'); tt.textContent='Paket '+g.jenis; t.appendChild(tt);
+    t.insertAdjacentHTML('beforeend',chevron); wrap.appendChild(t);
     var row=document.createElement('div'); row.className='pk-row';
     g.item.forEach(function(it){
       var lb=document.createElement('label'); lb.className='pk';
       var r=document.createElement('input'); r.type='radio'; r.name='pk';
       r.dataset.jenis=g.jenis; r.dataset.harga=it[0]; r.dataset.device=it[1];
-      var box=document.createElement('span'), b=document.createElement('b'), s=document.createElement('small');
-      b.textContent=rp(it[0]); s.textContent='Maks. '+it[1]+' device';
-      box.appendChild(b); box.appendChild(s); lb.appendChild(r); lb.appendChild(box); row.appendChild(lb);
+      var box=document.createElement('span'), pill=document.createElement('em'), b=document.createElement('b'), s=document.createElement('small');
+      pill.textContent='Paket '+g.jenis; b.textContent=rp(it[0]); s.textContent='Maks. '+it[1]+' Device Pengguna';
+      box.appendChild(pill); box.appendChild(b); box.appendChild(s);
+      lb.appendChild(r); lb.appendChild(box); row.appendChild(lb);
       r.addEventListener('change',function(){
         paketInput.value='Paket '+g.jenis+' - Rp '+rp(it[0])+' (maks. '+it[1]+' device)';
         check('paket');
@@ -239,9 +277,10 @@ legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:10px}
       .then(function(){btn.disabled=false; btn.textContent='Kirim pendaftaran'});
   });
   document.getElementById('again').addEventListener('click',function(){
-    form.reset(); paketInput.value=''; document.getElementById('err-paket').textContent=''; form.style.display=''; done.classList.remove('show');
+    form.reset(); paketInput.value=''; document.getElementById('err-paket').textContent=''; form.style.display='';
+    done.classList.remove('show');
     Object.keys(rules).forEach(function(k){document.getElementById(k).setAttribute('aria-invalid','false')});
-    document.getElementById('nama').focus();
+    document.getElementById('nik').focus();
   });
 })();
 </script>
