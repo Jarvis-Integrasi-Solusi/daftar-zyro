@@ -68,7 +68,17 @@ async function handleDaftar(request, env) {
     body: JSON.stringify({ ...d, device, token: env.SHARED_TOKEN }),
     redirect: 'follow',
   }).catch(() => null);
-  const res = r && (await r.json().catch(() => null));
+  const text = r ? await r.text().catch(() => '') : '';
+  let res = null;
+  try { res = JSON.parse(text); } catch {}
+  if (!res?.ok) {
+    // Diagnostik tanpa data pendaftar atau secret
+    console.log('appsscript gagal', JSON.stringify({
+      terjangkau: !!r, status: r?.status, url: r?.url ? new URL(r.url).host : null,
+      adaUrl: !!env.APPS_SCRIPT_URL, adaToken: !!env.SHARED_TOKEN,
+      awal: text.slice(0, 120).replace(/\s+/g, ' '),
+    }));
+  }
   if (!res?.ok) return json({ ok: false, error: 'Gagal menyimpan data. Coba lagi sebentar.' }, 502);
   return json({ ok: true });
 }
