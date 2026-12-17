@@ -1,4 +1,4 @@
-// Cloudflare Pages Function: POST /api/daftar
+// Cloudflare Worker: POST /api/daftar (file statis di public/ dilayani oleh static assets)
 // Secrets (Settings > Variables and Secrets di Cloudflare, JANGAN di repo):
 //   TURNSTILE_SECRET, APPS_SCRIPT_URL, SHARED_TOKEN
 
@@ -16,7 +16,7 @@ const json = (obj, status = 200) =>
 
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
-export async function onRequestPost({ request, env }) {
+async function handleDaftar(request, env) {
   // Hanya terima dari domain sendiri
   const origin = request.headers.get('origin');
   if (origin && new URL(origin).host !== new URL(request.url).host) {
@@ -73,4 +73,13 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true });
 }
 
-export const onRequest = () => json({ ok: false, error: 'Method tidak diizinkan.' }, 405);
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/daftar') {
+      if (request.method !== 'POST') return json({ ok: false, error: 'Method tidak diizinkan.' }, 405);
+      return handleDaftar(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

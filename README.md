@@ -1,9 +1,9 @@
 # daftar-zyro
 
-Form pendaftaran Zyro.Net. Statis di Cloudflare Pages, data dikirim lewat Pages Function ke Google Sheets.
+Form pendaftaran Zyro.Net. Worker Cloudflare dengan static assets. Data dikirim lewat Worker ke Google Sheets.
 
 ```
-Browser -> Pages (index.html) -> /api/daftar (functions/api/daftar.js) -> Apps Script -> Google Sheet
+Browser -> public/index.html -> /api/daftar (src/worker.js) -> Apps Script -> Google Sheet
 ```
 
 Repo ini publik. Tidak ada rahasia di dalamnya. Semua rahasia ada di Cloudflare dan Script Properties.
@@ -21,11 +21,11 @@ Cloudflare dashboard > Turnstile > Add site, hostname `daftar-zyronet.zephyr.co.
 Simpan **site key** (publik) dan **secret key**.
 Site key dipasang di atribut `data-sitekey` pada `index.html`.
 
-### 3. Cloudflare Pages
-Workers & Pages > Create > Pages > Connect to Git > pilih repo ini.
-Build command kosong, output directory `/`.
+### 3. Cloudflare Workers
+Workers & Pages > Create > Import a repository > pilih repo ini.
+Build command kosong, deploy command `npx wrangler deploy` (konfigurasi ada di `wrangler.jsonc`, nama Worker harus `daftar-zyro`).
 
-Settings > Variables and Secrets (Production), tipe **Secret**:
+Settings > Variables and Secrets, tipe **Secret**:
 
 | Nama | Isi |
 |---|---|
@@ -33,9 +33,10 @@ Settings > Variables and Secrets (Production), tipe **Secret**:
 | `APPS_SCRIPT_URL` | URL `/exec` dari langkah 1 |
 | `SHARED_TOKEN` | sama persis dengan Script property |
 
+Lalu retry deployment agar secret terbaca.
+
 ### 4. Domain
-Pages project > Custom domains > `daftar-zyronet.zephyr.co.id`.
-Kalau DNS `zephyr.co.id` ada di Cloudflare, CNAME dibuat otomatis.
+Worker > Settings > Domains & Routes > Add > Custom domain: `daftar-zyronet.zephyr.co.id`.
 
 ### 5. Rate limiting
 Security > WAF > Rate limiting rules: path `/api/daftar`, method POST,
