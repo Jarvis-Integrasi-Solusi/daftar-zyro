@@ -19,7 +19,7 @@ Repo ini publik. Tidak ada rahasia di dalamnya. Semua rahasia ada di Cloudflare 
 ### 2. Turnstile
 Cloudflare dashboard > Turnstile > Add site, hostname `daftar-zyronet.zephyr.co.id`.
 Simpan **site key** (publik) dan **secret key**.
-Ganti `GANTI_SITE_KEY` di `index.html` dengan site key.
+Ganti `0x4AAAAAAGzrSZGDW2VIKtqz` di `index.html` dengan site key.
 
 ### 3. Cloudflare Pages
 Workers & Pages > Create > Pages > Connect to Git > pilih repo ini.
