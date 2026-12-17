@@ -33,8 +33,14 @@ function doPost(e) {
       sh.getRange('E:E').setNumberFormat('@'); // HP sebagai teks
       sh.setFrozenRows(1);
     }
-    sh.appendRow([new Date(), safe(d.nik), safe(d.nama), safe(d.email), safe(d.hp),
-                  safe(d.gedung), safe(d.kamar), safe(d.jenis), Number(d.harga), Number(d.device)]);
+    // Tulis di baris berikutnya dengan format teks untuk NIK (B) dan HP (E),
+    // supaya nol di depan tidak hilang.
+    var r = sh.getLastRow() + 1;
+    var vals = [[new Date(), safe(d.nik), safe(d.nama), safe(d.email), safe(d.hp),
+                 safe(d.gedung), safe(d.kamar), safe(d.jenis), Number(d.harga), Number(d.device)]];
+    sh.getRange(r, 2).setNumberFormat('@');
+    sh.getRange(r, 5).setNumberFormat('@');
+    sh.getRange(r, 1, 1, vals[0].length).setValues(vals);
     return out({ ok: true });
   } catch (err) {
     return out({ ok: false });
